@@ -48,3 +48,20 @@ Map every issue separately in `.acmm-repository-contract.json`, even when
 multiple criteria share one implementation path. Extend
 `tests/test_acmm_repository_contract.py` to verify useful content and safety
 rules as well as file existence.
+
+### Reuse overlapping L4 controls without weakening gates (2026-08-10)
+
+**What failed:** File-existence criteria can encourage empty workflows or one
+automation per detector even when the behaviors overlap.
+
+**Why:** Automated review application and AI-fix dispatch can share the same
+fail-closed, label-gated assignment workflow. Session continuity and durable
+cross-session knowledge, however, have different lifetimes and should not be
+collapsed into a transcript.
+
+**Fix:** Follow the production patterns in sibling Frostyard repositories and
+adapt them to Dakota's existing controls. Map both applicable criteria to the
+single `.github/workflows/ai-fix.yml`; keep `.claude/session-summary.md` for
+unfinished handoffs and `docs/reflections/` for durable lessons promoted into
+`docs/skills/`. Auto-QA policy may tighten guidance and tests but must declare
+the security, required-check, and installed-system gates `never_relax`.

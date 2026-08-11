@@ -82,10 +82,49 @@ class TestAcmmRepositoryContract(unittest.TestCase):
             self.assertIn(heading, summary)
         self.assertIn("secrets", summary.lower())
 
+    def test_auto_qa_tuning_cannot_relax_safety_gates(self):
+        policy = json.loads((REPO / ".github/auto-qa-tuning.json").read_text())
+        self.assertEqual(policy["guardrails"]["required_checks"], "never_relax")
+        self.assertEqual(policy["guardrails"]["security_checks"], "never_relax")
+        self.assertEqual(policy["guardrails"]["installed_system_gates"], "never_relax")
+        for workflow in ("test.yml", "test-plain-install.yml", "test-luks-install.yml"):
+            self.assertIn(workflow, "\n".join(policy["signals"].values()))
+
+    def test_l4_workflows_are_fail_closed_and_least_privileged(self):
+        nightly = (REPO / ".github/workflows/nightly-compliance.yml").read_text()
+        ai_fix = (REPO / ".github/workflows/ai-fix.yml").read_text()
+        triage = (REPO / ".github/workflows/triage.yml").read_text()
+        self.assertIn("python -m unittest tests.test_acmm_repository_contract", nightly)
+        self.assertIn("permissions: {}", nightly)
+        self.assertIn("COPILOT_ASSIGNMENT_TOKEN", ai_fix)
+        self.assertIn('missing the ai-fix-requested label', ai_fix)
+        self.assertIn("permissions: {}", ai_fix)
+        self.assertIn("issues: write", triage)
+        self.assertIn("permissions: {}", triage)
+        self.assertNotIn("pull_request_target", ai_fix + triage)
+
+    def test_risk_and_ai_security_policies_preserve_human_gates(self):
+        risk = (REPO / "docs/risk-tiers.md").read_text()
+        security = (REPO / "docs/security/SECURITY-AI.md").read_text()
+        template = (REPO / ".github/pull_request_template.md").read_text()
+        for tier in range(1, 5):
+            self.assertIn(f"**{tier} ", risk)
+        self.assertIn("Risk tier:", template)
+        for boundary in ("Secure Boot", "LUKS", "R2", "installed-system boot"):
+            self.assertIn(boundary, security)
+        self.assertIn("cannot authorize its own exception", security)
+
+    def test_cross_session_knowledge_routes_to_canonical_skills(self):
+        reflection = (REPO / "docs/reflections/README.md").read_text()
+        self.assertIn("docs/skills/", reflection)
+        self.assertIn(".claude/session-summary.md", reflection)
+        self.assertIn("Never include credentials", reflection)
+
     def test_acmm_manifest_maps_all_requested_criteria(self):
         manifest = json.loads((REPO / ".acmm-repository-contract.json").read_text())
         expected = {f"acmm:{number}" for number in range(34, 42)}
         expected.update(f"acmm:{number}" for number in range(45, 52))
+        expected.update(f"acmm:{number}" for number in range(53, 62))
         expected.add("acmm:correction-capture")
         self.assertEqual(set(manifest), expected)
         for criterion, path in manifest.items():

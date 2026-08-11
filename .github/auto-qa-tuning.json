@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "rolling_window_days": 90,
+  "minimum_sample_size": 10,
+  "signals": {
+    "pr_acceptance_rate": "docs/metrics.md#acceptance-rate",
+    "unit_test_gate": ".github/workflows/test.yml",
+    "plain_install_gate": ".github/workflows/test-plain-install.yml",
+    "luks_install_gate": ".github/workflows/test-luks-install.yml"
+  },
+  "thresholds": {
+    "relative_regression": 0.1,
+    "consecutive_improved_windows_to_relax": 2
+  },
+  "actions": {
+    "pr_acceptance_rate": [
+      "tighten the affected guidance in AGENTS.md, docs/review-rubric.md, or docs/skills/"
+    ],
+    "unit_test_gate": [
+      "add a focused regression test and document the recurring failure mode"
+    ],
+    "plain_install_gate": [
+      "preserve the failing artifact and strengthen the plain-install diagnostic or gate"
+    ],
+    "luks_install_gate": [
+      "preserve the failing artifact and strengthen the LUKS diagnostic or gate"
+    ]
+  },
+  "guardrails": {
+    "insufficient_data": "hold",
+    "required_checks": "never_relax",
+    "security_checks": "never_relax",
+    "installed_system_gates": "never_relax",
+    "changes_via_pull_request": true
+  }
+}

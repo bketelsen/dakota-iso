@@ -14,5 +14,14 @@
   "acmm:49": ".claude/settings.json",
   "acmm:50": ".claude/session-summary.md",
   "acmm:51": ".claude/settings.json",
+  "acmm:53": ".github/auto-qa-tuning.json",
+  "acmm:54": ".github/workflows/nightly-compliance.yml",
+  "acmm:55": ".github/workflows/ai-fix.yml",
+  "acmm:56": ".github/workflows/triage.yml",
+  "acmm:57": ".github/workflows/ai-fix.yml",
+  "acmm:58": "docs/risk-tiers.md",
+  "acmm:59": "docs/security/SECURITY-AI.md",
+  "acmm:60": ".claude/session-summary.md",
+  "acmm:61": "docs/reflections",
   "acmm:correction-capture": ".claude/memory"
 }

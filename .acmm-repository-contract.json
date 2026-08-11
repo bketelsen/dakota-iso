@@ -6,5 +6,6 @@
   "acmm:38": ".cursorrules",
   "acmm:39": ".github/prompts",
   "acmm:40": ".editorconfig",
-  "acmm:41": ".claude/skills"
+  "acmm:41": ".claude/skills",
+  "acmm:correction-capture": ".claude/memory"
 }

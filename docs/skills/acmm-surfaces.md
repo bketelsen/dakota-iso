@@ -35,3 +35,16 @@ Re-derive the current mapping with:
 python3 -m json.tool .acmm-repository-contract.json
 pytest tests/test_acmm_repository_contract.py -v
 ```
+
+### Consolidate overlapping ACMM paths into real controls (2026-08-10)
+
+Several ACMM criteria may recognize the same conventional path. Layered
+safety, mechanical enforcement, and structural gates all recognize
+`.claude/settings.json`; use one repository-specific permission policy instead
+of three placeholder artifacts. Likewise, metrics, review, and quality pages
+must define auditable signals and evidence boundaries rather than merely exist.
+
+Map every issue separately in `.acmm-repository-contract.json`, even when
+multiple criteria share one implementation path. Extend
+`tests/test_acmm_repository_contract.py` to verify useful content and safety
+rules as well as file existence.

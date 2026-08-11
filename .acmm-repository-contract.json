@@ -7,5 +7,12 @@
   "acmm:39": ".github/prompts",
   "acmm:40": ".editorconfig",
   "acmm:41": ".claude/skills",
+  "acmm:45": "docs/metrics.md",
+  "acmm:46": "docs/review-rubric.md",
+  "acmm:47": "docs/quality.md",
+  "acmm:48": ".claude/settings.json",
+  "acmm:49": ".claude/settings.json",
+  "acmm:50": ".claude/session-summary.md",
+  "acmm:51": ".claude/settings.json",
   "acmm:correction-capture": ".claude/memory"
 }

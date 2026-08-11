@@ -13,6 +13,7 @@ When a session surfaces a new pattern or workaround, add it to the relevant file
 | [`e2e-ci.md`](e2e-ci.md) | Plain install E2E gate — debug ISO, ENOSPC root cause, QEMU disk, step structure | Working on the E2E test or diagnosing CI failures |
 | [`skill-drift.md`](skill-drift.md) | How the skill-drift CI check works, path mapping, waiver process | Skill-drift check failing on a PR, or deciding if a change needs a doc update |
 | [`install-failures.md`](install-failures.md) | Root causes for ISO install failures: ENOSPC, emergency shell, missing bootloader | ISO boots but install fails or installed system doesn't boot |
+| [`acmm-surfaces.md`](acmm-surfaces.md) | ACMM detector paths mapped to substantive repository behavior | Resolving Hive ACMM repository-maturity gaps |
 
 ## Org-level skills
 

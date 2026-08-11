@@ -1,0 +1,10 @@
+{
+  "acmm:34": "test/e2e",
+  "acmm:35": ".github/ISSUE_TEMPLATE",
+  "acmm:36": "ruff.toml",
+  "acmm:37": "codecov.yml",
+  "acmm:38": ".cursorrules",
+  "acmm:39": ".github/prompts",
+  "acmm:40": ".editorconfig",
+  "acmm:41": ".claude/skills"
+}

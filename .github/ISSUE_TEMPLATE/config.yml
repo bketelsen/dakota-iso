@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project Bluefin community support
+    url: https://universal-blue.discourse.group/c/bluefin/6
+    about: Ask usage and troubleshooting questions that are not dakota-iso bugs.

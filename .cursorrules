@@ -1,0 +1,15 @@
+# dakota-iso repository rules
+
+Read `AGENTS.md` first; it is the authoritative operating contract. Use
+`docs/SKILL.md` to load the task-specific repository guidance before editing.
+
+- Treat the codebase and sibling projectbluefin/frostyard repositories as the
+  production standard; do not introduce a tool without checking existing use.
+- Use the `justfile` as the canonical build and verification interface.
+- Read `docs/skills/qa-policy.md` before testing or making verification claims.
+- Static unit tests do not prove an ISO installs or that the installed system
+  boots. Use the E2E gate required by `AGENTS.md` for installer-path changes.
+- Preserve unrelated worktree changes and never write to `ublue-os/*`.
+- Use Conventional Commits and include the required AI attribution trailers.
+- Update the relevant skill document in the same pull request when the work
+  reveals a reusable lesson or constraint.

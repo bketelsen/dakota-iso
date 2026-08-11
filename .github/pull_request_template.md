@@ -16,6 +16,11 @@ opened ──▶ review ──▶ lgtm + CI green ──▶ merged
 <!-- Link the issue this closes: "Closes #NNN" -->
 Closes #
 
+## Risk classification
+
+<!-- Required: "Risk tier: <1-4> — <reason>" per docs/risk-tiers.md -->
+Risk tier:
+
 ## Verification
 
 <!-- Required: describe what you built and tested -->

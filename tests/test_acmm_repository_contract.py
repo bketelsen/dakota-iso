@@ -51,9 +51,16 @@ class TestAcmmRepositoryContract(unittest.TestCase):
         self.assertIn("docs/skills/qa-policy.md", prompt)
         self.assertIn("installed-system", prompt)
 
+    def test_correction_capture_explains_the_learning_workflow(self):
+        correction_capture = (REPO / ".claude/memory/README.md").read_text()
+        self.assertIn("correction", correction_capture.lower())
+        self.assertIn("docs/skills/", correction_capture)
+
     def test_acmm_manifest_maps_all_requested_criteria(self):
         manifest = json.loads((REPO / ".acmm-repository-contract.json").read_text())
-        self.assertEqual(set(manifest), {f"acmm:{number}" for number in range(34, 42)})
+        expected = {f"acmm:{number}" for number in range(34, 42)}
+        expected.add("acmm:correction-capture")
+        self.assertEqual(set(manifest), expected)
         for criterion, path in manifest.items():
             self.assertTrue((REPO / path).exists(), f"{criterion} maps to missing {path}")
 

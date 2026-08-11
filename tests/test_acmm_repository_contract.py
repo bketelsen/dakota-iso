@@ -56,9 +56,36 @@ class TestAcmmRepositoryContract(unittest.TestCase):
         self.assertIn("correction", correction_capture.lower())
         self.assertIn("docs/skills/", correction_capture)
 
+    def test_quality_surfaces_define_auditable_review_signals(self):
+        metrics = (REPO / "docs/metrics.md").read_text()
+        rubric = (REPO / "docs/review-rubric.md").read_text()
+        quality = (REPO / "docs/quality.md").read_text()
+        self.assertIn("Acceptance rate", metrics)
+        self.assertIn("denominator", metrics)
+        self.assertIn("Installed-system", rubric)
+        self.assertIn("request changes", rubric.lower())
+        for workflow in ("test.yml", "test-luks-install.yml", "test-plain-install.yml"):
+            self.assertIn(workflow, quality)
+
+    def test_agent_settings_enforce_repository_safety_boundaries(self):
+        settings = json.loads((REPO / ".claude/settings.json").read_text())
+        permissions = settings["permissions"]
+        self.assertEqual(permissions["disableBypassPermissionsMode"], "disable")
+        denied = "\n".join(permissions["deny"])
+        for command in ("git push --force", "git reset --hard", "rclone copyto"):
+            self.assertIn(command, denied)
+        self.assertIn("Bash(git push *)", permissions["ask"])
+
+    def test_session_summary_is_a_safe_handoff_template(self):
+        summary = (REPO / ".claude/session-summary.md").read_text()
+        for heading in ("## Objective", "## Current state", "## Verification", "## Remaining work"):
+            self.assertIn(heading, summary)
+        self.assertIn("secrets", summary.lower())
+
     def test_acmm_manifest_maps_all_requested_criteria(self):
         manifest = json.loads((REPO / ".acmm-repository-contract.json").read_text())
         expected = {f"acmm:{number}" for number in range(34, 42)}
+        expected.update(f"acmm:{number}" for number in range(45, 52))
         expected.add("acmm:correction-capture")
         self.assertEqual(set(manifest), expected)
         for criterion, path in manifest.items():
